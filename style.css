@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+body {
+  --paper: #431321; --ink: #fff1e3; --gold: #ffca9c; --dark: #240b14; --line: #efb48364;
+  margin: 0; min-height: 100svh; display: grid; place-items: center;
+  padding: clamp(14px, 4vw, 50px); color: var(--ink); font: 1rem Georgia, serif;
+  background: radial-gradient(ellipse at top left, var(--paper), var(--dark) 70%);
+}
+.queen { --paper: #182748; --ink: #fff4dc; --gold: #f5cb7b; --dark: #090f22; --line: #f5cb7b63; }
+main { width: min(100%, 1040px); display: grid; grid-template-columns: .88fr 1fr; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 28px 82px #0008; animation: arrive .7s both; }
+figure { margin: 0; position: relative; min-height: 600px; overflow: hidden; }
+figure img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 31%; animation: focus 1.4s both; }
+.queen figure { order: 2; }
+.queen figure img { object-position: 50% 36%; }
+article { align-self: center; padding: clamp(25px, 5.4vw, 67px); }
+.from, .signature { font-style: italic; color: var(--gold); }
+.from { margin: 0 0 .55rem; }
+h1, h2 { font-weight: 400; line-height: 1; letter-spacing: -.05em; margin: 0; }
+h1 { font-size: clamp(2.9rem, 7vw, 6rem); }
+h1 span { color: var(--gold); }
+h2 { font-size: clamp(2.15rem, 6vw, 3.1rem); }
+.intro, .note { line-height: 1.65; font-size: 1.12rem; }
+.intro { max-width: 34ch; margin: 1rem 0 1.65rem; }
+.letters { display: grid; gap: .65rem; }
+button { color: inherit; font: inherit; cursor: pointer; min-height: 46px; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.letters button { text-align: left; padding: .65rem .9rem; background: var(--dark); border: 1px solid var(--line);
+  border-radius: 7px; transition: transform .2s, border-color .2s; animation: arrive .55s both; }
+.letters button:nth-child(2) { animation-delay: .13s; }
+.letters button:nth-child(3) { animation-delay: .26s; }
+.letters button:hover { transform: translateX(5px); border-color: var(--gold); }
+.letters span { color: var(--gold); margin-right: .7em; }
+.kiss-row { position: relative; margin-top: 1.25rem; }
+.kiss { display: inline-flex; align-items: center; gap: .5em; padding: .25em .9em; background: transparent;
+  border: 1px solid var(--line); border-radius: 99px; }
+.kiss:hover { box-shadow: 0 0 18px var(--line); }
+.face { display: inline-block; font-size: 1.75em; transform-origin: 65% 65%; }
+.sending .face { animation: smooch .55s ease both; }
+.hearts { position: absolute; left: 2.4rem; bottom: 50%; pointer-events: none; z-index: 1; }
+.heart { position: absolute; color: #ff4564; font: var(--size) Arial, sans-serif; text-shadow: 0 0 12px #ff325888;
+  animation: fly 1.4s var(--delay) ease-out both; }
+.status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+dialog { width: min(calc(100% - 30px), 550px); padding: clamp(25px, 6vw, 52px); border: 1px solid var(--line);
+  border-radius: 15px; background: var(--paper); color: var(--ink); }
+dialog[open] { animation: arrive .3s both; }
+dialog::backdrop { background: #05050dc9; }
+.close { position: absolute; top: 3px; right: 6px; border: 0; min-width: 44px; background: transparent; font-size: 1.6rem; }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes focus { from { transform: scale(1.075); } to { transform: scale(1); } }
+@keyframes smooch { 38% { transform: translateX(5px) rotate(-12deg) scale(1.24); } }
+@keyframes fly { 0% { opacity: 0; transform: scale(.3); } 20%, 72% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--spin)); } }
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; }
+  figure, .queen figure { order: 0; min-height: 0; height: clamp(270px, 86vw, 470px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+  .heart { transform: translate(var(--x), calc(var(--y) * .45)); }
+}
